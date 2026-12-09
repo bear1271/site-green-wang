@@ -22,14 +22,14 @@ scripts/
   serve.mjs             local preview of dist/
   make_cv.py            generates public/cv.pdf and public/cv-zh.pdf (needs requirements.txt; the Chinese one needs a local Chinese font)
   lib/                  html (auto-escaping templates), i18n, context, layout, blocks, fragments, discovery
-  pages/                one module per page type (home, resources, notes, poetics, agents, copyright)
+  pages/                one module per page type (home, about, leadership, resources, notes, poetics, agents, copyright)
 ```
 
 ## Content model
 
 - **Translatable text** is a leaf object, `{ "en": "…", "zh": "…" }`. Plain strings are language-neutral (names, course codes, URLs) and shown as-is. A Chinese text that is missing falls back to English and is listed at the end of `npm run build`.
 - **Interface strings** live in `content/ui.json` and are used as `t("section.key")`. A missing key, or a key without both languages, fails the build.
-- **The home page is the profile.** `education`, `research[]` and `experience[]` (groups of `items`) in `profile.json` are rendered as labelled bands on the home page, in the Markdown companion, in the public `profile.json` and in the CV. There are no separate Research, About or Leadership pages; their old URLs redirect to the home page.
+- **One profile, three pages.** `research[]` and `experience[]` (groups of `items`) in `profile.json` are rendered as labelled bands. Home is a short introduction: the research entries marked `current` (shown with their `question`) and the experience groups whose `page` is `"home"`. Leadership shows the groups whose `page` is `"leadership"`; About / CV shows education, all research and the groups whose `page` is `"about"`. The CVs and the public `profile.json` contain everything. The old Research pages redirect to the home page.
 - **Research type is data.** Every `research[]` entry has a `type` (for example "Course paper, in progress" or "Course research") shown next to it. `npm run check` fails if a type is missing or an entry is described as a publication.
 - Machine-written manifests (`public-note-editions.json`, `poetics/*.json`) keep the snake_case keys produced by the private tooling in `local/`; hand-edited content uses camelCase.
 - A site-hosted edition can also have a Google Drive copy. It is recorded by hand in `content/drive-links.json` (`href`, `access`, `access_domain`, `access_verified`), not in the manifest, because the private tooling regenerates the manifest entries and would drop extra fields. The check requires a `drive.google.com` file link, access limited to `berkeley.edu`, and the link shown on both language pages and on the subject page.

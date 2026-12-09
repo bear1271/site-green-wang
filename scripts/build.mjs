@@ -8,6 +8,8 @@ import { loadContext } from "./lib/context.mjs";
 import { discoveryFiles } from "./lib/discovery.mjs";
 import { renderDocument, renderMarkdown, renderRedirect } from "./lib/layout.mjs";
 import { homePages } from "./pages/home.mjs";
+import { aboutPages } from "./pages/about.mjs";
+import { leadershipPages } from "./pages/leadership.mjs";
 import { resourcesPages } from "./pages/resources.mjs";
 import { notesPages } from "./pages/notes.mjs";
 import { poeticsPages } from "./pages/poetics.mjs";
@@ -20,6 +22,8 @@ const ctx = await loadContext(root);
 
 const pages = [
   ...homePages(ctx),
+  ...leadershipPages(ctx),
+  ...aboutPages(ctx),
   ...resourcesPages(ctx),
   ...notesPages(ctx),
   ...poeticsPages(ctx),

@@ -15,22 +15,16 @@
   "email": "greenw@berkeley.edu",
   "updated": "2026-12-09",
   "portraitAlt": { "en": "Portrait of Green (Sirun) Wang", "zh": "王思润（Green Wang）的肖像" },
-  "bio": {
-    "en": "Undergraduate at UC Berkeley studying political economy and applied mathematics. My research interests are formal and historical political economy, development, institutions, and state capacity. I have done fieldwork in Bangladesh and organize academic and community exchange across the San Francisco Bay Area.",
-    "zh": "加州大学伯克利分校政治经济学与应用数学专业本科生。研究兴趣包括形式政治经济学、历史政治经济学、发展、制度与国家能力。曾在孟加拉国参与实地工作，并组织湾区高校学术活动及华人社区交流。"
-  },
+  "bio": { "en": "I’m an undergraduate at UC Berkeley studying political economy and applied mathematics. My research interests are in formal and historical political economy.", "zh": "我在加州大学伯克利分校读本科，主修政治经济学与应用数学，研究兴趣是形式政治经济学与历史政治经济学。" },
+  "approach": { "en": "I use formal models and historical evidence to study how institutions build the capacity to act and how that shifts political power.", "zh": "我用形式模型和历史材料研究制度如何形成行动能力，以及这种能力的变化怎样影响权力分配。" },
   "interests": [
     { "en": "Formal political economy", "zh": "形式政治经济学" },
     { "en": "Historical political economy", "zh": "历史政治经济学" },
-    { "en": "Development", "zh": "发展" },
-    { "en": "Institutions and state capacity", "zh": "制度与国家能力" }
+    { "en": "State capacity and delegation", "zh": "国家能力与委托" }
   ],
   "education": {
     "period": "2025 – present",
-    "training": {
-      "en": "Coursework in formal political science, historical political economy, quantitative microeconomics, econometrics, probability, and real analysis.",
-      "zh": "相关课程包括政治学形式模型、历史政治经济学、数量微观经济学、计量经济学、概率论与实分析。"
-    }
+    "training": { "en": "Coursework in formal political science, historical political economy, quantitative microeconomics, econometrics, probability, and real analysis.", "zh": "相关课程包括政治学形式模型、历史政治经济学、数量微观经济学、计量经济学、概率论与实分析。" }
   },
   "research": [
     {
@@ -39,10 +33,9 @@
       "type": { "en": "Course paper, in progress", "zh": "课程论文，进行中" },
       "course": "POLSCI 232B",
       "period": "Fall 2026",
-      "description": {
-        "en": "A formal-theoretic project on intermediary incentives, knowledge transfer, and delegation: when and why an intermediary shares expertise that could make it replaceable.",
-        "zh": "形式理论研究，分析中介组织的激励、知识转移与委托关系，探讨中介在何种条件下愿意分享可能使自身被替代的专业知识。"
-      }
+      "description": { "en": "A formal-theoretic project on intermediary incentives, knowledge transfer, and delegation: when and why an intermediary shares expertise that could make it replaceable.", "zh": "形式理论研究，分析中介组织的激励、知识转移与委托关系，探讨中介在何种条件下愿意分享可能使自身被替代的专业知识。" },
+      "current": true,
+      "question": { "en": "What makes an intermediary willing to pass on expertise that could make them replaceable?", "zh": "如果传授专长可能让自己被取代，中间人为什么还愿意教？" }
     },
     {
       "id": "java-opium-revenue",
@@ -50,10 +43,9 @@
       "type": { "en": "Course paper, in progress", "zh": "课程论文，进行中" },
       "course": "PHDBA 279PD",
       "period": "Fall 2026",
-      "description": {
-        "en": "A historical political economy project on the transfer of opium revenue collection from tax farmers to the colonial administration, with archival research and data design.",
-        "zh": "历史政治经济学研究，考察殖民政府由包税人征收转向直接行政征收的制度变化，涉及档案研究与历史数据设计。"
-      }
+      "description": { "en": "A historical political economy project on the transfer of opium revenue collection from tax farmers to the colonial administration, with archival research and data design.", "zh": "历史政治经济学研究，考察殖民政府由包税人征收转向直接行政征收的制度变化，涉及档案研究与历史数据设计。" },
+      "current": true,
+      "question": { "en": "Why did the colonial government take over opium revenue collection from tax farmers in Java?", "zh": "爪哇殖民政府为什么把鸦片征收从包税人手里收回？" }
     },
     {
       "id": "bangladesh-1991",
@@ -61,10 +53,7 @@
       "type": { "en": "Course research", "zh": "课程研究" },
       "course": "SOCIOL 127",
       "period": "Spring 2026",
-      "description": {
-        "en": "Course research on Bangladesh's transition toward market-oriented policy and the role of party-state institutions.",
-        "zh": "课程研究，考察孟加拉国向市场化政策转型的过程及政党与国家机构的作用。"
-      }
+      "description": { "en": "Course research on Bangladesh's transition toward market-oriented policy and the role of party-state institutions.", "zh": "课程研究，考察孟加拉国向市场化政策转型的过程及政党与国家机构的作用。" }
     }
   ],
   "experience": [
@@ -77,12 +66,10 @@
           "role": { "en": "Field Assistant", "zh": "项目助理" },
           "place": { "en": "Dhaka, Bangladesh", "zh": "孟加拉国达卡" },
           "period": "Summer 2024",
-          "detail": {
-            "en": "Field documentation, translation, and interviews with microfinance clients and staff. Both organizations were founded by Muhammad Yunus, the 2006 Nobel Peace Prize laureate.",
-            "zh": "参与田野资料记录、翻译，并访谈小额信贷客户及工作人员。两家机构均由 2006 年诺贝尔和平奖得主 Muhammad Yunus 创立。"
-          }
+          "detail": { "en": "Field documentation, translation, and interviews with microfinance clients and staff. Both organizations were founded by Muhammad Yunus, the 2006 Nobel Peace Prize laureate.", "zh": "参与田野资料记录、翻译，并访谈小额信贷客户及工作人员。两家机构均由 2006 年诺贝尔和平奖得主 Muhammad Yunus 创立。" }
         }
-      ]
+      ],
+      "page": "about"
     },
     {
       "id": "leadership",
@@ -93,32 +80,24 @@
           "url": "https://datong.studentorg.berkeley.edu/home",
           "role": { "en": "President", "zh": "主席" },
           "period": "August 2025 – present",
-          "detail": {
-            "en": "Lead academic and cultural programming, faculty outreach, and institutional coordination. Organized the KŪKAI documentary screening and discussion (about 100 attendees); coordinating a Berkeley–Stanford Chinese Studies symposium.",
-            "zh": "负责学术与文化活动、教师联络及机构协调。组织 KŪKAI 纪录片放映与讨论（约 100 人参加），并筹备 Berkeley–Stanford 中国研究研讨会。"
-          }
+          "detail": { "en": "Lead academic and cultural programming, faculty outreach, and institutional coordination. Organized the KŪKAI documentary screening and discussion (about 100 attendees); coordinating a Berkeley–Stanford Chinese Studies symposium.", "zh": "负责学术与文化活动、教师联络及机构协调。组织 KŪKAI 纪录片放映与讨论（约 100 人参加），并筹备 Berkeley–Stanford 中国研究研讨会。" }
         },
         {
           "organization": "Berkeley Political Economy Journal",
           "url": "https://pesaberkeley.weebly.com/bpej-board.html",
           "role": { "en": "Editorial Board, Lead of Academic Affairs", "zh": "编辑委员会成员、学术事务负责人" },
           "period": "March 2026 – present",
-          "detail": {
-            "en": "Manuscript evaluation, substantive editing, and development of submission guidelines.",
-            "zh": "参与稿件评审、实质性编辑及投稿规范制定。"
-          }
+          "detail": { "en": "Led the development of the journal’s peer-review standards and submission guidelines; review and edit undergraduate research manuscripts.", "zh": "牵头制定期刊的同行评审标准与投稿规范，审阅并编辑本科研究稿件。" }
         },
         {
           "organization": "Berkeley Undergraduate Journal",
           "url": "https://buj.studentorg.berkeley.edu/",
           "role": { "en": "Editor", "zh": "编辑" },
           "period": "August 2025 – June 2026",
-          "detail": {
-            "en": "Editorial work for an undergraduate academic journal.",
-            "zh": "参与本科生学术期刊编辑工作。"
-          }
+          "detail": { "en": "Peer review and substantive editing of undergraduate research.", "zh": "参与本科研究稿件的同行评审与实质性编辑。" }
         }
-      ]
+      ],
+      "page": "leadership"
     },
     {
       "id": "community",
@@ -128,39 +107,28 @@
           "organization": { "en": "Bay Area Chinese community networks", "zh": "湾区华人社区联系" },
           "place": { "en": "San Francisco · Oakland · Silicon Valley", "zh": "旧金山 · 奥克兰 · 硅谷" },
           "period": "2025 – present",
-          "detail": {
-            "en": "Building connections with Chinese student, alumni, and community organizations across the Bay Area.",
-            "zh": "与湾区华人学生、校友及社区组织保持联系，推动高校与社区机构之间的交流。"
-          }
+          "detail": { "en": "Building connections with Chinese student, alumni, and community organizations across the Bay Area.", "zh": "与湾区华人学生、校友及社区组织保持联系，推动高校与社区机构之间的交流。" }
         },
         {
           "organization": { "en": "Chinese Historical Society of America", "zh": "美国华人历史学会（CHSA）" },
           "place": { "en": "San Francisco", "zh": "旧金山" },
           "period": "2026",
-          "detail": {
-            "en": "Organized a student visit and explored further exchange on Chinese American history, immigration, and community institutions.",
-            "zh": "组织学生参访，并探讨围绕华人历史、移民史及社区机构开展后续交流。"
-          }
+          "detail": { "en": "Organized a student visit and explored further exchange on Chinese American history, immigration, and community institutions.", "zh": "组织学生参访，并探讨围绕华人历史、移民史及社区机构开展后续交流。" }
         },
         {
           "organization": "Shoong Family Chinese Cultural Center",
           "place": { "en": "Oakland", "zh": "奥克兰" },
           "period": "2026",
-          "detail": {
-            "en": "Met with center representatives to discuss student engagement with archival collections, digitization, oral history, and documentary and photographic materials.",
-            "zh": "与中心代表交流档案资料数字化、口述史及纪录片和摄影资料的学生参与方式。"
-          }
+          "detail": { "en": "Met with center representatives to discuss student engagement with archival collections, digitization, oral history, and documentary and photographic materials.", "zh": "与中心代表交流档案资料数字化、口述史及纪录片和摄影资料的学生参与方式。" }
         },
         {
           "organization": "Palace 1689",
           "role": { "en": "Berkeley student-led traditional arts initiative", "zh": "伯克利学生发起的传统艺术项目" },
           "period": "2026 – present",
-          "detail": {
-            "en": "Supporting outreach to San Francisco Chinese cultural institutions, including the Chinese Culture Center, to explore potential exhibitions and public engagement.",
-            "zh": "参与联系旧金山华人文化机构，包括 Chinese Culture Center，探讨传统扇艺展陈与公众交流的可能性。"
-          }
+          "detail": { "en": "Supporting outreach to San Francisco Chinese cultural institutions, including the Chinese Culture Center, to explore potential exhibitions and public engagement.", "zh": "参与联系旧金山华人文化机构，包括 Chinese Culture Center，探讨传统扇艺展陈与公众交流的可能性。" }
         }
-      ]
+      ],
+      "page": "leadership"
     },
     {
       "id": "tools",
@@ -169,10 +137,7 @@
         {
           "organization": "Digesta",
           "role": { "en": "Research and computational project", "zh": "研究与计算工具项目" },
-          "detail": {
-            "en": "An integrated workflow using language models, Lean-based formalization, and structured archival research to examine political-economy arguments and historical records. It includes a public research catalog for the Chee Kung Tong Archive and source verification for imperial honours in British India.",
-            "zh": "整合语言模型、Lean 形式化验证与历史档案结构化处理，辅助分析政治经济学论证及历史资料。项目包括 Chee Kung Tong Archive 公开研究目录，以及英属印度荣誉授予史料的搜集与核验。"
-          },
+          "detail": { "en": "An integrated workflow using language models, Lean-based formalization, and structured archival research to examine political-economy arguments and historical records. It includes a public research catalog for the Chee Kung Tong Archive and source verification for imperial honours in British India.", "zh": "整合语言模型、Lean 形式化验证与历史档案结构化处理，辅助分析政治经济学论证及历史资料。项目包括 Chee Kung Tong Archive 公开研究目录，以及英属印度荣誉授予史料的搜集与核验。" },
           "links": [
             {
               "label": { "en": "Search the Chee Kung Tong catalog", "zh": "检索致公堂档案目录" },
@@ -180,7 +145,8 @@
             }
           ]
         }
-      ]
+      ],
+      "page": "home"
     }
   ],
   "links": [

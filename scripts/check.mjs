@@ -158,9 +158,9 @@ check(/^\d{4}-\d{2}-\d{2}$/.test(source.updated), "content/profile.json: updated
 // Course work must never be presented as a publication (AGENTS.md content safeguards): every research
 // entry states its type, the type is shown with the entry in both languages, and no entry claims publication.
 for (const lang of ["en", "zh"]) {
-  const home = pages.get(lang === "zh" ? "/zh/" : "/") ?? "";
+  const home = pages.get(lang === "zh" ? "/zh/about/" : "/about/") ?? "";
   for (const x of resolve(source, lang).research) {
-    check(Boolean(x.type) && home.includes(`id="${x.id}"`) && home.includes(x.type), `${x.id} (${lang}): type must be set and shown on the home page`);
+    check(Boolean(x.type) && home.includes(`id="${x.id}"`) && home.includes(x.type), `${x.id} (${lang}): type must be set and shown on the About page`);
     check(!/publication|published|forthcoming|发表|出版/i.test(`${x.type} ${x.description}`), `${x.id} (${lang}): course work must not be described as a publication`);
   }
 }

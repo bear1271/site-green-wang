@@ -7,7 +7,9 @@
 Content updated {updated}.
 
 ## Profile
-- [Home]({url:/index.md}): Summary, education, research and experience.
+- [Home]({url:/index.md}): Introduction and current research.
+- [About and CV]({url:/about/index.md}): Education, research and field experience.
+- [Leadership]({url:/leadership/index.md}): Student organizations, editorial service and community exchange.
 - [Structured profile]({url:/profile.json}): The same record as JSON.
 - [CV]({url:/cv.pdf}): One-page PDF.
 

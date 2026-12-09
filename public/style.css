@@ -297,6 +297,10 @@ nav a[aria-current="page"] {
   line-height: 1.8;
 }
 
+.page-head .hero-links {
+  margin-top: 18px;
+}
+
 .page-head .eyebrow {
   margin-bottom: 17px;
 }
@@ -370,6 +374,14 @@ nav a[aria-current="page"] {
 
 .intro {
   font-size: 17px;
+  line-height: 1.75;
+  max-width: 640px;
+  margin-bottom: 18px;
+}
+
+.intro-more {
+  color: var(--soft);
+  font-size: 15px;
   line-height: 1.75;
   max-width: 640px;
   margin-bottom: 18px;

@@ -97,7 +97,7 @@ def build(lang, target):
     def section(title):
         return [Paragraph(plain(title).upper(), styles['section']), HRFlowable(width='100%', thickness=.5, color=colors.HexColor(LINE), spaceAfter=4)]
 
-    label = lambda key: ui['home'][key][lang]
+    label = lambda key: ui['about'][key][lang]
     studies = ui['list']['and'][lang].join(p['studies'])
     level = f'{p["role"]}，{studies}。' if zh else f'{p["role"]}, {studies}. '
     updated = (f'更新于 {int(p["updated"][:4])} 年 {int(p["updated"][5:7])} 月' if zh else f'Updated {p["updated"]}')

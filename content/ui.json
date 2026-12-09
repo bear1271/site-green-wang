@@ -10,7 +10,9 @@
   "nav": {
     "home": { "en": "Home", "zh": "首页" },
     "notes": { "en": "Notes", "zh": "笔记" },
-    "resources": { "en": "Resources", "zh": "资源" }
+    "leadership": { "en": "Leadership", "zh": "组织与服务" },
+    "resources": { "en": "Resources", "zh": "资源" },
+    "about": { "en": "About / CV", "zh": "关于 / 简历" }
   },
   "footer": {
     "copyright": { "en": "Copyright & Licensing", "zh": "版权与许可" },
@@ -24,23 +26,20 @@
   },
   "home": {
     "documentTitle": { "en": "{name} | Political Economy", "zh": "王思润 · {name}" },
-    "cv": { "en": "CV (PDF)", "zh": "简历（PDF）" },
-    "cvFile": { "en": "/cv.pdf", "zh": "/cv-zh.pdf" },
-    "interests": { "en": "Research interests", "zh": "研究兴趣" },
-    "education": { "en": "Education", "zh": "教育背景" },
-    "research": { "en": "Research", "zh": "研究经历" },
+    "about": { "en": "About & CV", "zh": "经历与简历" },
+    "research": { "en": "Current research", "zh": "当前研究" },
     "contact": { "en": "Contact", "zh": "联系" }
   },
   "resources": {
     "eyebrow": { "en": "Study materials and projects", "zh": "学习资料与项目" },
-    "lead": { "en": "Course notes, a reading project on Chinese political-economic thought, and browser projects for exploring game-playing AI.", "zh": "实分析课程笔记、中国政治经济思想史的读书项目，以及探索棋类 AI 的浏览器项目。" },
+    "lead": { "en": "Course notes, a comparative reader on statecraft, and browser projects for exploring game-playing AI.", "zh": "实分析课程笔记、比较各传统如何讨论统治的读本，以及探索棋类 AI 的浏览器项目。" },
     "mathTitle": { "en": "Math 104 Real Analysis Notes", "zh": "Math 104 实分析笔记" },
     "mathMeta": { "en": "UC Berkeley · Fall 2026", "zh": "加州大学伯克利分校 · 2026 年秋季" },
     "mathDetail": { "en": "A concept index, proof-reading notes, and exercises that unpack where assumptions enter key arguments in real analysis.", "zh": "包含概念索引、证明阅读笔记和练习，标出实分析关键论证中各项假设具体用在哪一步。" },
     "mathUrl": { "en": "https://bear1271.github.io/math-104-notes/", "zh": "https://bear1271.github.io/math-104-notes/" },
-    "jingshiTitle": { "en": "Jingshi: Chinese Political-Economic Thought", "zh": "经世 · 中国政治经济思想史" },
-    "jingshiMeta": { "en": "First draft · Preview by invitation", "zh": "第一版草稿 · 邀请试读" },
-    "jingshiDetail": { "en": "Primary texts, claims, arguments and modern readings arranged along three questions: provisioning and taxing the people, appointing officials and holding them to account, and dividing authority between centre and locality. Thirteen entries so far, in Chinese. The drafts are still under review, so the preview asks for a reader account.", "zh": "按三条问题线组织原典、主张、论证和近人解读：养民与取民、任人与责成、制置与分权。目前有十三个条目，仍在审阅中，试读需要账号。" },
+    "jingshiTitle": { "en": "Jingshi: The Comparative Study of Rule", "zh": "经世 · 统治的比较" },
+    "jingshiMeta": { "en": "Reader · Preview by invitation", "zh": "读本 · 邀请试读" },
+    "jingshiDetail": { "en": "A reader that sets texts from different traditions side by side under the same questions about how rule is established and sustained. The questions take their names from the Chinese tradition of statecraft (jingshi), and each entry gives the primary text, its context, claims and argument, and modern readings. Four question lines and nineteen entries so far: provisioning and taxing the people, appointing officials and holding them to account, dividing authority between centre and locality, and the state's hand in prices and commerce, where the Guanzi and the Discourses on Salt and Iron are read alongside Adam Smith and Ibn Taymiyya. The entries are in Chinese, and the preview asks for a reader account.", "zh": "以政治社会学为核心，比较各传统的文本怎样回答同一组有关统治成立与维持的问题。问题按经世范畴归类，条目沿问题线呈现原典、语境、主张、论证和各家解读。目前有四条问题线、十九个条目：养民与取民、任人与责成、制置与分权、轻重与货殖，最后一线把《管子》《盐铁论》与 Adam Smith、Ibn Taymiyya 并读。试读需要账号。" },
     "jingshiUrl": { "en": "https://jingshi.sirunwang.com/", "zh": "https://jingshi.sirunwang.com/" },
     "boardTitle": { "en": "Three Board Games", "zh": "三棋对弈" },
     "boardMeta": { "en": "Chess · Xiangqi · Gomoku", "zh": "国际象棋 · 象棋 · 五子棋" },
@@ -97,5 +96,15 @@
     "heading": { "en": "Page not found.", "zh": "页面未找到。" },
     "lead": { "en": "The page may have moved.", "zh": "该页面可能已被移动。" },
     "home": { "en": "Return home →", "zh": "返回首页 →" }
+  },
+  "about": {
+    "education": { "en": "Education", "zh": "教育背景" },
+    "research": { "en": "Research", "zh": "研究经历" },
+    "interests": { "en": "Research interests", "zh": "研究兴趣" },
+    "cvEn": { "en": "CV (PDF)", "zh": "英文简历（PDF）" },
+    "cvZh": { "en": "中文简历 (PDF)", "zh": "中文简历（PDF）" }
+  },
+  "leadership": {
+    "lead": { "en": "Student organizations, editorial service, and community exchange in the Bay Area.", "zh": "学生组织、学术编辑与湾区社区交流。" }
   }
 }

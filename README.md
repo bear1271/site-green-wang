@@ -42,7 +42,7 @@ See [docs/site-architecture.md](docs/site-architecture.md) for the full picture.
 
 `AGENTS.md` is the repository’s working agreement for people and coding agents. It defines the source-of-truth files, generated-output rules, privacy boundaries, deployment contract, and required checks. Read it before making site changes.
 
-The home page is the whole profile: summary, education, research and experience, all rendered from `content/profile.json`; the CV is generated from the same file. Each research entry carries a `type` (course paper in progress, course research) that is shown with it; course work is never presented as a publication.
+The home page is a short introduction with current research; Leadership and About / CV carry the rest. All three, and both CVs, are rendered from `content/profile.json`. Each research entry carries a `type` (course paper in progress, course research) that is shown with it; course work is never presented as a publication.
 
 Only public website content belongs in this repository. Do not add private CV sources, application records, internal notes, or personal identifiers.
 
