@@ -8,9 +8,6 @@ import { loadContext } from "./lib/context.mjs";
 import { discoveryFiles } from "./lib/discovery.mjs";
 import { renderDocument, renderMarkdown, renderRedirect } from "./lib/layout.mjs";
 import { homePages } from "./pages/home.mjs";
-import { researchPages } from "./pages/research.mjs";
-import { aboutPages } from "./pages/about.mjs";
-import { leadershipPages } from "./pages/leadership.mjs";
 import { resourcesPages } from "./pages/resources.mjs";
 import { notesPages } from "./pages/notes.mjs";
 import { poeticsPages } from "./pages/poetics.mjs";
@@ -23,9 +20,6 @@ const ctx = await loadContext(root);
 
 const pages = [
   ...homePages(ctx),
-  ...researchPages(ctx),
-  ...aboutPages(ctx),
-  ...leadershipPages(ctx),
   ...resourcesPages(ctx),
   ...notesPages(ctx),
   ...poeticsPages(ctx),
@@ -47,8 +41,9 @@ const dirOf = (route) => (route === "/" ? "" : route.slice(1));
 
 try {
   await stat(path.join(root, "public/cv.pdf"));
+  await stat(path.join(root, "public/cv-zh.pdf"));
 } catch {
-  throw new Error("public/cv.pdf is missing. Generate it first with `npm run cv` (needs: pip install -r requirements.txt).");
+  throw new Error("public/cv.pdf or public/cv-zh.pdf is missing. Generate it first with `npm run cv` (needs: pip install -r requirements.txt).");
 }
 
 // Retries ride out Windows briefly locking a file (antivirus, indexers) while dist/ is being replaced.
@@ -81,7 +76,7 @@ await save(
 );
 for (const [file, content] of Object.entries(await discoveryFiles(ctx, pages))) await save(file, content);
 
-console.log(`Built ${pages.length} pages with Markdown equivalents, ${ctx.site.redirects.length} redirect, profile/research JSON and discovery files in ${out}`);
+console.log(`Built ${pages.length} pages with Markdown equivalents, ${ctx.site.redirects.length} redirect(s), profile JSON and discovery files in ${out}`);
 const gaps = [...ctx.report.untranslated];
 if (gaps.length) {
   console.log(`Note: ${gaps.length} text(s) have no Chinese translation yet and are shown in English on zh pages:`);

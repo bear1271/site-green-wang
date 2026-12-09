@@ -150,40 +150,18 @@ check((await readFile(path.join(out, "CNAME"), "utf8")).trim() === new URL(origi
 
 // ---- profile / research consistency with the source of truth --------------------------------
 const profile = JSON.parse(text.get("profile.json"));
-const research = JSON.parse(text.get("research.json"));
-for (const key of ["name", "alternateNames", "role", "institution", "studies", "bio", "interests", "training", "email", "updated"]) {
+for (const key of ["name", "alternateNames", "role", "institution", "studies", "bio", "interests", "education", "research", "experience", "email", "updated"]) {
   check(JSON.stringify(profile[key]) === JSON.stringify(en[key]), `profile.json: "${key}" differs from content/profile.json`);
 }
 check(/^\d{4}-\d{2}-\d{2}$/.test(source.updated), "content/profile.json: updated must be YYYY-MM-DD");
-check(research.ongoingProjects.length === source.ongoingProjects.length && research.projects.length === source.projects.length, "research.json: project counts differ from content");
 
-// Course work must never be presented as a publication (AGENTS.md content safeguards).
-for (const x of [...en.ongoingProjects, ...en.projects]) {
-  check(/^not /i.test(x.publicationStatus), `${x.id}: course work must have a publicationStatus starting with "Not"`);
-}
-// The derived wording follows topic/mentor/abstract automatically; the hand-written text of the same
-// record (description, status, availability) must not keep claiming something is pending.
-for (const x of en.ongoingProjects) {
-  const prose = `${x.description} ${x.status} ${x.availability}`;
-  if (x.topic != null) check(!/topic[^.]*not yet (?:been )?determined/i.test(prose), `${x.id}: topic is set, but description/status/availability still say it is not yet determined`);
-  if (x.mentor != null) check(!/mentor[^.]*not yet (?:been )?(?:determined|confirmed)/i.test(prose), `${x.id}: mentor is set, but description/status/availability still say it is not yet confirmed`);
-  if (x.topic != null && x.mentor != null && x.abstract != null) check(!/planned|coming soon|not yet (?:been )?(?:determined|confirmed|started)/i.test(prose), `${x.id}: topic, mentor and abstract are set, but description/status/availability still read as pending`);
-}
+// Course work must never be presented as a publication (AGENTS.md content safeguards): every research
+// entry states its type, the type is shown with the entry in both languages, and no entry claims publication.
 for (const lang of ["en", "zh"]) {
-  const t = createTranslator(ui, lang).text;
-  const prefix = lang === "zh" ? "/zh" : "";
-  const view = resolve(source, lang);
-  for (const x of view.ongoingProjects) {
-    const html = pages.get(`${prefix}/research/${x.id}/`) ?? "";
-    check(html.includes(x.publicationStatus), `${prefix}/research/${x.id}/: publication status not shown`);
-    check(x.topic == null ? html.includes(t("projects.notDetermined")) : html.includes(x.topic), `${prefix}/research/${x.id}/: topic text does not match content (topic ${x.topic == null ? "is null" : "is set"})`);
-    if (x.progress) check(html.includes(t("projects.currentWork")), `${prefix}/research/${x.id}/: missing progress section`);
-    if (x.mentor != null || !x.progress) check(html.includes(x.mentor ?? t("projects.notConfirmed")), `${prefix}/research/${x.id}/: mentor text does not match content`);
-    check(html.includes(t("projects.abstractSoonSentence")) === (!x.progress && x.abstract == null), `${prefix}/research/${x.id}/: abstract notice does not match content`);
-  }
-  for (const x of view.projects) {
-    const html = pages.get(`${prefix}/research/${x.id}/`) ?? "";
-    check(html.includes(x.publicationStatus) && html.includes(x.availability), `${prefix}/research/${x.id}/: publication status or availability not shown`);
+  const home = pages.get(lang === "zh" ? "/zh/" : "/") ?? "";
+  for (const x of resolve(source, lang).research) {
+    check(Boolean(x.type) && home.includes(`id="${x.id}"`) && home.includes(x.type), `${x.id} (${lang}): type must be set and shown on the home page`);
+    check(!/publication|published|forthcoming|发表|出版/i.test(`${x.type} ${x.description}`), `${x.id} (${lang}): course work must not be described as a publication`);
   }
 }
 
@@ -192,6 +170,11 @@ const cv = await readFile(path.join(root, "public/cv.pdf")).catch(() => null);
 check(cv && cv.subarray(0, 4).toString() === "%PDF", "public/cv.pdf missing or not a PDF (run npm run cv)");
 check(cv && cv.toString("latin1").includes(`edition ${source.updated}`), `public/cv.pdf is stale: regenerate it (npm run cv); profile.updated is ${source.updated}`);
 check(files.includes("cv.pdf"), "dist/cv.pdf missing");
+// The Chinese CV needs a local Chinese font, so CI deploys the committed file: it must be regenerated with the profile.
+const cvZh = await readFile(path.join(root, "public/cv-zh.pdf")).catch(() => null);
+check(cvZh && cvZh.subarray(0, 4).toString() === "%PDF", "public/cv-zh.pdf missing or not a PDF (run npm run cv on a machine with a Chinese font)");
+check(cvZh && cvZh.toString("latin1").includes(`edition ${source.updated}`), `public/cv-zh.pdf is stale: regenerate it (npm run cv); profile.updated is ${source.updated}`);
+check(cvZh && /FontFile2/.test(cvZh.toString("latin1")), "public/cv-zh.pdf must embed its Chinese font");
 
 // ---- notes -------------------------------------------------------------------------------
 const STATUS = { public: "site", catalog: "drive" };
@@ -283,4 +266,4 @@ if (failures.length) {
   console.error(`FAIL: ${failures.length} problem(s)\n` + failures.map((f) => `  - ${f}`).join("\n"));
   process.exit(1);
 }
-console.log(`PASS: ${pages.size} pages (+${stubs.size} redirect), ${linkCount} internal links; bilingual parity, hreflang, anchors, sitemap, status wording vs content, ${manifest.length} notes, CV freshness, no orphans or private material.`);
+console.log(`PASS: ${pages.size} pages (+${stubs.size} redirect), ${linkCount} internal links; bilingual parity, hreflang, anchors, sitemap, research types, ${manifest.length} notes, CV freshness, no orphans or private material.`);

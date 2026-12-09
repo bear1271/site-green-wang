@@ -64,11 +64,13 @@ export function formatDate(iso, lang, month = "long") {
   return new Intl.DateTimeFormat("en-GB", { day: "numeric", month, year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 }
 
-/** "Fall 2026" -> "2026 年秋季", "June 2026 – present" -> "2026 年 6 月 – 至今". English is unchanged. */
+/** "Fall 2026" -> "2026 年秋季", "June 2026 – present" -> "2026 年 6 月至今", "2025 – present" -> "2025 年至今". English is unchanged. */
 export function localizeDates(text, lang) {
   if (lang !== "zh" || typeof text !== "string") return text;
   return text
     .replace(/\b(Spring|Summer|Fall|Winter) (\d{4})\b/g, (_, season, year) => `${year} 年${SEASONS[season]}`)
     .replace(new RegExp(`\\b(${MONTHS.join("|")}) (\\d{4})\\b`, "g"), (_, month, year) => `${year} 年 ${MONTHS.indexOf(month) + 1} 月`)
-    .replace(/\bpresent\b/g, "至今");
+    .replace(/\b(\d{4})(?= – )/g, "$1 年")
+    .replace(/ – present\b/g, "至今")
+    .replace(/ – /g, "至 ");
 }

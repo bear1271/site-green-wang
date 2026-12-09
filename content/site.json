@@ -4,19 +4,29 @@
   "copyrightYear": 2026,
   "nav": [
     { "id": "home", "route": "/" },
-    { "id": "research", "route": "/research/" },
     { "id": "notes", "route": "/notes/" },
-    { "id": "leadership", "route": "/leadership/" },
-    { "id": "resources", "route": "/resources/" },
-    { "id": "about", "route": "/about/" }
+    { "id": "resources", "route": "/resources/" }
   ],
   "footer": [
     { "id": "copyright", "route": "/copyright/", "localized": true },
-    { "id": "zhAbout", "route": "/zh/about/", "localized": false },
     { "id": "agents", "route": "/for-agents/", "localized": true }
   ],
   "redirects": [
-    { "from": "/about/zh/", "to": "/zh/about/", "lang": "zh" },
+    { "from": "/about/zh/", "to": "/zh/", "lang": "zh" },
+    { "from": "/research/", "to": "/", "lang": "en" },
+    { "from": "/zh/research/", "to": "/zh/", "lang": "zh" },
+    { "from": "/research/formal-theory/", "to": "/", "lang": "en" },
+    { "from": "/zh/research/formal-theory/", "to": "/zh/", "lang": "zh" },
+    { "from": "/research/capitalism-institutions/", "to": "/", "lang": "en" },
+    { "from": "/zh/research/capitalism-institutions/", "to": "/zh/", "lang": "zh" },
+    { "from": "/research/bangladesh-1991/", "to": "/", "lang": "en" },
+    { "from": "/zh/research/bangladesh-1991/", "to": "/zh/", "lang": "zh" },
+    { "from": "/research/manila-trade/", "to": "/", "lang": "en" },
+    { "from": "/zh/research/manila-trade/", "to": "/zh/", "lang": "zh" },
+    { "from": "/about/", "to": "/", "lang": "en" },
+    { "from": "/zh/about/", "to": "/zh/", "lang": "zh" },
+    { "from": "/leadership/", "to": "/", "lang": "en" },
+    { "from": "/zh/leadership/", "to": "/zh/", "lang": "zh" },
     { "from": "/games/", "to": "/resources/", "lang": "en" },
     { "from": "/zh/games/", "to": "/zh/resources/", "lang": "zh" }
   ]

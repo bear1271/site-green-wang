@@ -32,7 +32,7 @@ Then open <http://127.0.0.1:4173/>.
 
 See [docs/site-architecture.md](docs/site-architecture.md) for the full picture. In short:
 
-- `content/` holds all copy: `profile.json` (profile, research, training, projects), `ui.json` (interface strings), `site.json` (navigation and origin), `pages/` (long-form pages), plus the notes manifest, categories and Poetics editions. Translatable text is written as `{ "en": …, "zh": … }`.
+- `content/` holds all copy: `profile.json` (identity, summary, education, research, experience), `ui.json` (interface strings), `site.json` (navigation and origin), `pages/` (long-form pages), plus the notes manifest, categories and Poetics editions. Translatable text is written as `{ "en": …, "zh": … }`.
 - `scripts/` holds the build (`build.mjs`, `lib/`, `pages/`), the checks (`check.mjs`), the preview server and the CV generator. It contains no page copy.
 - `public/` is copied into the site unchanged: styles, images, the generated `cv.pdf`, and the notes PDFs/DOCX. `public/CNAME` keeps the custom domain in the deployed artifact.
 - `dist/` is generated and uploaded by GitHub Actions; it is not committed.
@@ -42,7 +42,7 @@ See [docs/site-architecture.md](docs/site-architecture.md) for the full picture.
 
 `AGENTS.md` is the repository’s working agreement for people and coding agents. It defines the source-of-truth files, generated-output rules, privacy boundaries, deployment contract, and required checks. Read it before making site changes.
 
-The status of in-progress work comes from `content/profile.json`. A project with a `progress` summary can describe current work before a manuscript abstract is available. Projects without such a summary show the applicable pending fields. Course research, research software and archival work have separate entries.
+The home page is the whole profile: summary, education, research and experience, all rendered from `content/profile.json`; the CV is generated from the same file. Each research entry carries a `type` (course paper in progress, course research) that is shown with it; course work is never presented as a publication.
 
 Only public website content belongs in this repository. Do not add private CV sources, application records, internal notes, or personal identifiers.
 

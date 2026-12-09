@@ -1,34 +1,48 @@
 import { html, mdJoin } from "../lib/html.mjs";
 import { LANGS } from "../lib/i18n.mjs";
 import { mdNav, portrait } from "../lib/fragments.mjs";
-import { ongoingCard, ongoingMdItem } from "../lib/projects.mjs";
+
+// The whole profile is one page: summary, education, research and experience, all from content/profile.json.
+const metaOf = (v, parts) => parts.filter(Boolean).map((part) => v.term(part));
+
+const entry = (v, { id, title, url, meta, detail, links = [] }) =>
+  html`<article class="entry"${id ? html` id="${id}"` : ""}><h3>${url ? html`<a href="${url}">${title}</a>` : title}</h3>${meta.length ? html`<p class="entry-meta">${meta.join(" · ")}</p>` : ""}<p>${detail}${links.map((link) => html` <a href="${link.url}">${link.label}</a>`)}</p></article>`;
+
+const mdEntry = ({ title, url, meta, detail, links = [] }) => `### ${url ? `[${title}](${url})` : title}\n${meta.length ? `${meta.join(" · ")}\n\n` : "\n"}${detail}${links.map((link) => ` [${link.label}](${link.url})`).join("")}`;
+
+const band = (id, title, content) =>
+  html`<section class="band" aria-labelledby="${id}"><h2 id="${id}">${title}</h2><div>${content}</div></section>`;
 
 function home(v) {
-  const { p, t, r } = v;
-  const alternate = p.alternateNames.find((name) => name !== p.shortName);
-  const [software] = p.researchSoftware;
+  const { p, t } = v;
+  const studies = p.studies.join(t("list.and"));
+  const education = { title: p.institution, meta: metaOf(v, [`${p.role}${v.comma}${studies}`, p.education.period]), detail: p.education.training };
+  const research = p.research.map((x) => ({ id: x.id, title: x.title, meta: metaOf(v, [x.type, x.course, x.period]), detail: x.description }));
+  const groups = p.experience.map((group) => ({
+    ...group,
+    entries: group.items.map((x) => ({ title: x.organization, url: x.url, meta: metaOf(v, [x.role, x.place, x.period]), detail: x.detail, links: x.links })),
+  }));
+
   const body = html`
-<section class="hero"><div><p class="eyebrow">${p.institution}</p><h1>${p.shortName}<br><span>(${alternate})</span></h1><p class="intro">${p.bio}</p><div class="hero-links"><a class="text-link" href="${r("/research/")}">${t("home.explore")} <span aria-hidden="true">↗</span></a><a class="text-link" href="${r("/about/")}">${t("home.about")}</a><a class="text-link" href="mailto:${p.email}">${t("home.email")} <span aria-hidden="true">↗</span></a></div></div><div class="hero-side">${portrait(v, "portrait")}<aside class="lens" aria-label="${t("home.lens.title")}"><p class="lens-title">${t("home.lens.title")}</p><p class="lens-focus">${p.researchLead}</p></aside></div></section>
-<section class="section" aria-labelledby="selected"><div class="section-head"><h2 id="selected">${t("home.inProgress")}</h2><a class="text-link" href="${r("/research/")}">${t("home.allResearch")} ↗</a></div>${p.ongoingProjects.map((x) => ongoingCard(v, x))}</section>
-<section class="bottom-grid"><div class="now"><p class="eyebrow">${t("research.software")}</p><p>${software.description}</p><a class="text-link" href="${r("/research/")}#${software.id}">${software.title}</a></div><div class="contact"><h2>${t("home.contactHeading")}</h2><p>${p.contactNote}</p><a href="mailto:${p.email}">${p.email} ↗</a></div></section>`;
+<section class="hero"><div><h1>${p.displayName} <span>${p.displayAlternate}</span></h1><p class="hero-meta">${p.institution} · ${studies}</p><p class="intro">${p.bio}</p><div class="hero-links"><a href="mailto:${p.email}">${p.email}</a><a href="${t("home.cvFile")}">${t("home.cv")}</a></div></div>${portrait(v, "portrait")}</section>
+${band("education", t("home.education"), entry(v, education))}
+${band("research", t("home.research"), research.map((x) => entry(v, x)))}
+${groups.map((group) => band(group.id, group.title, group.entries.map((x) => entry(v, x))))}`;
+
   const md = mdJoin(
-    `# ${p.name}`,
+    `# ${p.fullName}`,
     p.bio,
-    `## ${t("home.lens.title")}\n${p.researchLead}`,
-    `## ${t("home.inProgress")}\n${p.ongoingProjects.map((x) => ongoingMdItem(v, x)).join("\n")}`,
-    `## ${t("research.software")}\n[${software.title}](${r("/research/")}#${software.id}) · ${software.description}`,
-    `## ${t("home.contact")}\n${p.email}`,
+    `${t("home.interests")}${v.colon}${p.interests.join(v.semi)}`,
+    `## ${t("home.education")}`,
+    mdEntry(education),
+    `## ${t("home.research")}`,
+    research.map(mdEntry),
+    groups.flatMap((group) => [`## ${group.title}`, ...group.entries.map(mdEntry)]),
+    `## ${t("home.contact")}\n${p.email}\n\n[${t("home.cv")}](${t("home.cvFile")})`,
     mdNav(v),
   );
-  return v.page({
-    base: "/",
-    title: t("nav.home"),
-    documentTitle: t("home.documentTitle", { name: p.shortName }),
-    active: "home",
-    body,
-    md,
-    description: p.bio,
-  });
+  const schema = { "@type": "ProfilePage", "@id": v.url(v.r("/")), name: p.fullName, mainEntity: { "@id": v.url("/#person") }, dateModified: v.ctx.updated };
+  return v.page({ base: "/", title: t("nav.home"), documentTitle: t("home.documentTitle", { name: p.shortName }), active: "home", body, md, description: p.bio, schema });
 }
 
 export const homePages = (ctx) => LANGS.map((lang) => home(ctx.view(lang)));

@@ -9,110 +9,27 @@
   },
   "nav": {
     "home": { "en": "Home", "zh": "首页" },
-    "research": { "en": "Research", "zh": "研究" },
     "notes": { "en": "Notes", "zh": "笔记" },
-    "leadership": { "en": "Leadership", "zh": "组织与服务" },
-    "resources": { "en": "Resources", "zh": "资源" },
-    "about": { "en": "About / CV", "zh": "关于 / 简历" }
+    "resources": { "en": "Resources", "zh": "资源" }
   },
   "footer": {
     "copyright": { "en": "Copyright & Licensing", "zh": "版权与许可" },
-    "zhAbout": { "en": "中文简介", "zh": "关于我" },
     "agents": { "en": "Site data", "zh": "站点资料" }
   },
   "list": {
     "and": { "en": " and ", "zh": "与" }
   },
   "md": {
-    "author": { "en": "Author", "zh": "作者" },
-    "availability": { "en": "Availability", "zh": "可获得性" },
-    "courseContext": { "en": "Course context", "zh": "课程背景" },
-    "question": { "en": "Question", "zh": "研究问题" },
     "agents": { "en": "For agents", "zh": "站点资料" }
   },
   "home": {
-    "documentTitle": { "en": "{name} | Political Economy", "zh": "首页 · {name}" },
-    "explore": { "en": "Explore research", "zh": "研究方向" },
-    "about": { "en": "About & CV", "zh": "关于我与简历" },
-    "email": { "en": "Email", "zh": "联系" },
-    "inProgress": { "en": "Current research", "zh": "当前研究" },
-    "allResearch": { "en": "All research", "zh": "查看研究" },
-    "contactHeading": { "en": "Contact", "zh": "联系" },
-    "contact": { "en": "Contact", "zh": "联系" },
-    "lens": {
-      "title": { "en": "Research agenda", "zh": "长期研究议程" }
-    }
-  },
-  "research": {
-    "eyebrow": { "en": "Questions, contexts & work", "zh": "问题、情境与研究" },
-    "inProgress": { "en": "Research in progress", "zh": "正在进行的研究" },
-    "selected": { "en": "Earlier course research", "zh": "此前的课程研究" },
-    "courseNote": { "en": "These entries describe course research. Full manuscripts are not included in this edition.", "zh": "以上条目为课程研究，本版本未收录论文全文。" },
-    "questions": { "en": "Questions", "zh": "问题" },
-    "mdNote": { "en": "These entries are not presented as peer-reviewed publications.", "zh": "这些条目不作为经过同行评审的出版物呈现。" },
-    "back": { "en": "Research", "zh": "研究" },
-    "readMd": { "en": "Read as Markdown", "zh": "以 Markdown 阅读" },
-    "metadata": { "en": "Research metadata", "zh": "研究元数据" },
-    "software": { "en": "Research software", "zh": "研究软件" },
-    "archival": { "en": "Archival work", "zh": "档案整理" }
-  },
-  "projects": {
-    "inProgress": { "en": "In progress", "zh": "进行中" },
-    "abstractSoon": { "en": "Abstract coming soon", "zh": "摘要待补充" },
-    "abstractSoonSentence": { "en": "Abstract coming soon.", "zh": "摘要即将补充。" },
-    "statusTopic": { "en": "topic not yet determined", "zh": "题目尚未确定" },
-    "statusMentor": { "en": "mentor not yet confirmed", "zh": "指导教师尚未确认" },
-    "statusAbstract": { "en": "abstract coming soon", "zh": "摘要待补充" },
-    "notDetermined": { "en": "Not yet determined", "zh": "尚未确定" },
-    "notConfirmed": { "en": "Not yet confirmed", "zh": "尚未确认" },
-    "topicDeveloping": { "en": "The topic is being developed.", "zh": "选题仍在形成中。" },
-    "followUp": { "en": "A title and abstract will be added once the research question is defined.", "zh": "研究问题明确后，将补充题目与摘要。" },
-    "areaLabelNote": { "en": "The heading identifies the area of coursework, rather than a finalized paper title.", "zh": "这是一个研究领域标签，而非确定的论文题目。" },
-    "course": { "en": "Course", "zh": "课程" },
-    "stage": { "en": "Stage", "zh": "阶段" },
-    "topic": { "en": "Paper topic", "zh": "论文题目" },
-    "mentor": { "en": "Mentor", "zh": "指导教师" },
-    "publication": { "en": "Publication status", "zh": "发表状态" },
-    "abstract": { "en": "Abstract", "zh": "摘要" },
-    "type": { "en": "Type", "zh": "类型" },
-    "workType": { "en": "Work type", "zh": "类型" },
-    "period": { "en": "Period", "zh": "时间" },
-    "context": { "en": "Context", "zh": "课程" },
-    "instructor": { "en": "Instructor", "zh": "任课教师" },
-    "question": { "en": "The question", "zh": "研究问题" },
-    "scope": { "en": "Scope", "zh": "范围" },
-    "aboutSummary": { "en": "About this summary", "zh": "关于本摘要" },
-    "currentWork": { "en": "Current work", "zh": "当前工作" }
-  },
-  "about": {
-    "title": { "en": "About & CV", "zh": "关于我与简历" },
-    "heading": { "en": "About & CV", "zh": "关于我" },
-    "eyebrow": { "en": "Background & academic work", "zh": "背景与学术训练" },
-    "downloadCv": { "en": "Download short CV", "zh": "英文简历" },
-    "otherLanguage": { "en": "中文简介", "zh": "English version" },
-    "education": { "en": "Education", "zh": "教育背景" },
+    "documentTitle": { "en": "{name} | Political Economy", "zh": "王思润 · {name}" },
+    "cv": { "en": "CV (PDF)", "zh": "简历（PDF）" },
+    "cvFile": { "en": "/cv.pdf", "zh": "/cv-zh.pdf" },
     "interests": { "en": "Research interests", "zh": "研究兴趣" },
-    "training": { "en": "Academic training", "zh": "学术训练" },
-    "inProgressTerm": { "en": "In progress · {term}", "zh": "正在进行 · {term}" },
-    "completed": { "en": "Selected completed coursework", "zh": "已修课程（节选）" },
-    "papersInProgress": { "en": "Research in progress", "zh": "正在进行的研究" },
-    "fineprint": { "en": "The CV includes selected academic training, course papers in development, and previous course research.", "zh": "以上均为课程研究，网站仅提供项目摘要。" },
-    "glance": { "en": "At a glance", "zh": "简介" },
-    "contact": { "en": "Contact", "zh": "联系" },
-    "updated": { "en": "Updated", "zh": "更新" },
-    "studiesJoin": { "en": " & ", "zh": "与" },
-    "mdTitle": { "en": "About & CV — {name}", "zh": "关于我 — {name}" },
-    "mdLevel": { "en": "{role}, studying {studies}.", "zh": "{role}，主修{studies}。" },
-    "mdInProgressTerm": { "en": "In progress — {term}", "zh": "正在进行 — {term}" },
-    "courseInProgress": { "en": "{code}: {title} ({term}; in progress)", "zh": "{code}：{title}（{term}；进行中）" },
-    "courseCompleted": { "en": "{code}: {title} ({term}; completed)", "zh": "{code}：{title}（{term}；已完成）" },
-    "cvPdf": { "en": "Short CV PDF", "zh": "英文简历 PDF" },
-    "schemaName": { "en": "About {name}", "zh": "关于 {name}" }
-  },
-  "leadership": {
-    "eyebrow": { "en": "Academic community", "zh": "学术共同体" },
-    "lead": { "en": "Student leadership and editorial service at UC Berkeley.", "zh": "在加州大学伯克利分校参与学生组织与学术编辑工作。" },
-    "website": { "en": "Website", "zh": "网站" }
+    "education": { "en": "Education", "zh": "教育背景" },
+    "research": { "en": "Research", "zh": "研究经历" },
+    "contact": { "en": "Contact", "zh": "联系" }
   },
   "resources": {
     "eyebrow": { "en": "Study materials and projects", "zh": "学习资料与项目" },
